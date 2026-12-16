@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>编辑助手 · AI 站点导航</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#0b0e14;color:#e6edf3;padding-bottom:70px;font-size:14px}
+header{padding:20px 16px 8px;text-align:center}
+h1{font-size:18px;font-weight:700}
+.sub{font-size:12px;color:#7d8590;margin-top:6px;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px}
+.tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.tab{flex:1;min-width:130px;padding:10px 8px;background:#141922;border:1px solid #232b38;border-radius:10px;color:#8b949e;font-size:13px;cursor:pointer;text-align:center;transition:.15s}
+.tab.on{background:#1c2635;border-color:#388bfd;color:#e6edf3;font-weight:600}
+.row{background:#131820;border:1px solid #1f2733;border-radius:10px;padding:10px;margin-bottom:8px}
+.top{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.idx{font-size:11px;color:#545d6b;width:20px;flex:none;text-align:right}
+input{width:100%;background:#0e131b;border:1px solid #232b38;border-radius:7px;padding:8px 10px;color:#e6edf3;font-size:13px;outline:none;font-family:inherit;transition:.15s}
+input:focus{border-color:#388bfd;background:#101722}
+input::placeholder{color:#4a5260}
+.line2{display:flex;gap:6px}
+.line2 input:first-child{flex:2}
+.line2 input:last-child{flex:1.3}
+.del{flex:none;background:#2a1519;border:1px solid #4a2028;color:#f85149;border-radius:7px;padding:8px 10px;font-size:12px;cursor:pointer}
+.del:hover{background:#3a1a20}
+.add{width:100%;padding:11px;background:#132218;border:1px dashed #2a4a33;color:#3fb950;border-radius:10px;font-size:13px;cursor:pointer;margin:4px 0 18px}
+.add:hover{background:#17291d}
+.out{background:#0e131b;border:1px solid #232b38;border-radius:10px;padding:12px;margin-top:8px}
+.out h3{font-size:13px;color:#8b949e;margin-bottom:8px;font-weight:600}
+textarea{width:100%;height:190px;background:#070a0f;border:1px solid #1f2733;border-radius:8px;padding:10px;color:#a5d6ff;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;line-height:1.55;resize:vertical;outline:none}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{flex:1;min-width:110px;padding:10px;border-radius:8px;font-size:13px;cursor:pointer;border:1px solid #232b38;background:#161c26;color:#c9d1d9;transition:.15s}
+.btn:hover{background:#1c2430}
+.btn.pri{background:#1f6feb;border-color:#1f6feb;color:#fff;font-weight:600}
+.btn.pri:hover{background:#2a7ff0}
+.tip{font-size:11px;color:#545d6b;line-height:1.8;margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>编辑助手</h1>
+<p class="sub">改完复制代码 → 回 GitHub 覆盖同名文件 → Commit</p>
+</header>
+<div class="wrap">
+<div class="tabs" id="tabs"></div>
+<div id="list"></div>
+<button class="add" id="add">＋ 添加一条</button>
+<div class="out">
+<h3 id="outTitle">生成的代码</h3>
+<textarea id="code" readonly spellcheck="false"></textarea>
+<div class="btns">
+<button class="btn pri" id="copy">复制代码</button>
+<button class="btn" id="reset">恢复线上数据</button>
+</div>
+<p class="tip">
+① 复制后去 GitHub 打开同名文件 → 全选删掉旧内容 → 粘贴 → Commit<br>
+② 约 1 分钟后网站自动更新<br>
+③ 你的改动只存在本机浏览器，不会上传到任何地方
+</p>
+</div>
+</div>
+<script src="data1.js"></script>
+<script src="data2.js"></script>
+<script src="data3.js"></script>
+<script>
+var META={G1:"有试吃 + 有签到",G2:"无试吃 + 有签到",G3:"有试吃 + 无签到"};
+var KEYS=["G1","G2","G3"],cur="G1",store={},LS="ainav_edit_v1";
+
+function origin(){
+  return {
+    G1:(typeof G1!=="undefined"?G1:[]).map(function(x){return x.slice()}),
+    G2:(typeof G2!=="undefined"?G2:[]).map(function(x){return x.slice()}),
+    G3:(typeof G3!=="undefined"?G3:[]).map(function(x){return x.slice()})
+  };
+}
+function load(){
+  var s=null;
+  try{s=JSON.parse(localStorage.getItem(LS))}catch(e){}
+  store=(s&&s.G1&&s.G2&&s.G3)?s:origin();
+}
+function save(){try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}}
+
+function renderTabs(){
+  var t=document.getElementById("tabs");t.innerHTML="";
+  KEYS.forEach(function(k){
+    var b=document.createElement("button");
+    b.className="tab"+(k===cur?" on":"");
+    b.textContent=META[k]+" ("+store[k].length+")";
+    b.onclick=function(){cur=k;renderTabs();renderList()};
+    t.appendChild(b);
+  });
+}
+
+function renderList(){
+  var l=document.getElementById("list");l.innerHTML="";
+  store[cur].forEach(function(it,i){
+    var row=document.createElement("div");row.className="row";
+    var top=document.createElement("div");top.className="top";
+    var idx=document.createElement("span");idx.className="idx";idx.textContent=i+1;
+    var nm=document.createElement("input");
+    nm.placeholder="站名";nm.value=it[0]||"";
+    nm.oninput=function(){it[0]=nm.value;save();gen()};
+    var del=document.createElement("button");del.className="del";del.textContent="删除";
+    del.onclick=function(){
+      if(confirm("确定删除「"+(it[0]||"未命名")+"」？")){
+        store[cur].splice(i,1);save();renderTabs();renderList();
+      }
+    };
+    top.appendChild(idx);top.appendChild(nm);top.appendChild(del);
+    var l2=document.createElement("div");l2.className="line2";
+    var url=document.createElement("input");
+    url.placeholder="链接（含邀请码）";url.value=it[1]||"";
+    url.oninput=function(){it[1]=url.value;save();gen()};
+    var note=document.createElement("input");
+    note.placeholder="备注";note.value=it[2]||"";
+    note.oninput=function(){it[2]=note.value;save();gen()};
+    l2.appendChild(url);l2.appendChild(note);
+    row.appendChild(top);row.appendChild(l2);
+    l.appendChild(row);
+  });
+  gen();
+}
+
+function gen(){
+  var arr=store[cur];
+  var lines=arr.map(function(it){
+    return "["+JSON.stringify(it[0]||"")+","+JSON.stringify(it[1]||"")+","+JSON.stringify(it[2]||"")+"]";
+  });
+  document.getElementById("code").value="var "+cur+"=[\n"+lines.join(",\n")+"\n];\n";
+  document.getElementById("outTitle").textContent="生成的代码 · "+cur+".js（共 "+arr.length+" 条）";
+}
+
+document.getElementById("add").onclick=function(){
+  store[cur].push(["","",""]);save();renderTabs();renderList();
+  var rows=document.querySelectorAll("#list .row");
+  if(rows.length){
+    var last=rows[rows.length-1];
+    last.scrollIntoView({behavior:"smooth",block:"center"});
+    last.querySelector("input").focus();
+  }
+};
+
+document.getElementById("reset").onclick=function(){
+  if(confirm("恢复为线上原始数据？本机所有改动将丢失。")){
+    store=origin();save();renderTabs();renderList();
+  }
+};
+
+function fb(ta,cb){
+  ta.removeAttribute("readonly");ta.select();ta.setSelectionRange(0,ta.value.length);
+  try{document.execCommand("copy");cb()}catch(e){alert("请手动长按选中复制")}
+  ta.setAttribute("readonly","readonly");
+}
+
+document.getElementById("copy").onclick=function(){
+  var ta=document.getElementById("code"),txt=ta.value,b=this,old=b.textContent;
+  var done=function(){b.textContent="✓ 已复制";setTimeout(function(){b.textContent=old},1500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(function(){fb(ta,done)});
+  }else{fb(ta,done)}
+};
+
+load();renderTabs();renderList();
+</script>
+</body>
+</html>
