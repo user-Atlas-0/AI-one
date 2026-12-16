@@ -25,7 +25,7 @@ var G1=[
 ["咕咕嘎","https://v2.aicode2api.cc/register?aff=MQZPATEAVYHZ","注册 1"],
 ["nodex","https://nodexapi.it.com/sign-up?aff=GN96","注册 1"],
 ["青屿","https://qingyuapi.com/sign-up?aff=Vbnl","注册 1"],
-["拥抱盒","https://hugbox.top/sign-up?aff=ua6d","注册 5"],
+["拥抱盒","https://hugbox.top/sign-up?aff=ua6d","注册 5额度（1r＝10额度）"],
 ["长河落日","https://direct.changheluori.cloud/sign-up?aff=SXQ1","注册 0.3🐷"],
 ["麦块云","https://minekuai.cn/r/9QJPCVYY","送 7500w token，仅 DeepSeek"],
 ["stone石头","https://stoneapi.cn/sign-up?aff=hh7s","注册 0.5"],
