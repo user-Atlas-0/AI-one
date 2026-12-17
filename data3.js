@@ -71,6 +71,5 @@ var G3=[
 ["布丁熊","https://ai.hyperx.one/sign-up?aff=gXUr","注册 0.5"],
 ["Yoox","https://yooxapi.com/sign-up?aff=AgnI","注册 10"],
 ["NODE","https://nodeepseek.com/sign-up?aff=1pCa","注册 2"],
-["12API","https://cdn.12ai.org/sign-up?aff=7E9C","注册2.5"],
-["BaziTest","https://api.baziapi.xyz/?aff=55o9","test"],
+["12API","https://cdn.12ai.org/sign-up?aff=7E9C","注册2.5"]
 ];
