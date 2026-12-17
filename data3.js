@@ -29,7 +29,6 @@ var G3=[
 ["Kris的小饭锅","https://ksir.fun/sign-up?aff=kNC0p60Z","注册 0.6"],
 ["棉花糖","https://apifly.cc/sign-up?aff=UzLr","注册 5☁️（1r＝10☁️）"],
 ["云彩","https://yuncai.dev/sign-up?aff=1fi9","注册 10☁️（1r＝10☁️）"],
-["BaziAPI","https://api.baziapi.xyz/?aff=55o9","注册10💰（1r＝10💰）"],
 ["Me","https://merpai.me/sign-up?aff=S2Dy","注册 0.3🍰"],
 ["鼠尾草","https://shuweicaoapi.top/sign-up?aff=tot0","注册 2"],
 ["TuuAI","https://api.anxaio.fun/sign-up?aff=PobW","注册 0.2"],
@@ -72,6 +71,6 @@ var G3=[
 ["布丁熊","https://ai.hyperx.one/sign-up?aff=gXUr","注册 0.5"],
 ["Yoox","https://yooxapi.com/sign-up?aff=AgnI","注册 10"],
 ["NODE","https://nodeepseek.com/sign-up?aff=1pCa","注册 2"],
-["12API","https://cdn.12ai.org/sign-up?aff=7E9C","注册2.5"]
+["12API","https://cdn.12ai.org/sign-up?aff=7E9C","注册2.5"],
+["Bazi","https://api.baziapi.xyz/?aff=55o9","注册10💰（1r＝10💰）"]
 ];
-
