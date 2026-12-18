@@ -75,5 +75,9 @@ var G1=[
 ["回声","https://echoapi.net/sign-up?aff=8Xc7","注册 20🐚（1r＝10🐚）"],
 ["LaySo","https://layso.ai/?aff=jCx8","注册 2🍪"],
 ["Chicken","https://chickenapi.dpdns.org/sign-up?aff=eUDd","公益站，额度忘了"],
-["小学生","https://xxs.l.cd/sign-up?aff=ngaT","公益站，额度忘了"]
+["小学生","https://xxs.l.cd/sign-up?aff=ngaT","公益站，额度忘了"],
+["Bazi","https://api.baziapi.xyz/?aff=55o9","注册10💰（1r＝10💰，签到需充值）"],
+["叽歪歪","https://open.jihh985.cc/register?aff=rgzW","注册0.5"],
+["预言家🔮","https://api.yuyanjia.top/sign-up?aff=qtHP","注册0.25"],
+["糖果铺","https://supercandy.love/sign-up?aff=ZlS5","注册1.5"]
 ];
