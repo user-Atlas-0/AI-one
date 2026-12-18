@@ -77,6 +77,5 @@ var G1=[
 ["Chicken","https://chickenapi.dpdns.org/sign-up?aff=eUDd","公益站，额度忘了"],
 ["小学生","https://xxs.l.cd/sign-up?aff=ngaT","公益站，额度忘了"],
 ["预言家🔮","https://api.yuyanjia.top/sign-up?aff=qtHP","注册0.25"],
-["Bazi","https://api.baziapi.xyz/?aff=55o9","注册10💰（1r＝10💰，签到需充值）"]
-];
-
+["Bazi","https://api.baziapi.xyz/?aff=55o9","注册10💰（1r＝10💰，签到需充值）"],
+["糖果铺","http
