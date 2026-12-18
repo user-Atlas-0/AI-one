@@ -80,4 +80,4 @@ var G1=[
 ["叽歪歪","https://open.jihh985.cc/register?aff=rgzW","注册0.5"],
 ["预言家🔮","https://api.yuyanjia.top/sign-up?aff=qtHP","注册0.25"],
 ["糖果铺","https://supercandy.love/sign-up?aff=ZlS5","注册1.5"]
-];
+["lizi","https://tokenrouter.cv/register?aff=D52AUCZAWAG2","注册50"],];
