@@ -25,7 +25,7 @@ var G1=[
 ["咕咕嘎","https://v2.aicode2api.cc/register?aff=MQZPATEAVYHZ","注册 1"],
 ["nodex","https://nodexapi.it.com/sign-up?aff=GN96","注册 1"],
 ["青屿","https://qingyuapi.com/sign-up?aff=Vbnl","注册 1"],
-["拥抱盒","https://hugbox.top/sign-up?aff=ua6d","注册 5额度（1r＝10额度）"],
+["拥抱盒","https://hugbox.top/sign-up?aff=ua6d","注册 5"],
 ["长河落日","https://direct.changheluori.cloud/sign-up?aff=SXQ1","注册 0.3🐷"],
 ["麦块云","https://minekuai.cn/r/9QJPCVYY","送 7500w token，仅 DeepSeek"],
 ["stone石头","https://stoneapi.cn/sign-up?aff=hh7s","注册 0.5"],
@@ -75,9 +75,5 @@ var G1=[
 ["回声","https://echoapi.net/sign-up?aff=8Xc7","注册 20🐚（1r＝10🐚）"],
 ["LaySo","https://layso.ai/?aff=jCx8","注册 2🍪"],
 ["Chicken","https://chickenapi.dpdns.org/sign-up?aff=eUDd","公益站，额度忘了"],
-["小学生","https://xxs.l.cd/sign-up?aff=ngaT","公益站，额度忘了"],
-["预言家🔮","https://api.yuyanjia.top/sign-up?aff=qtHP","注册0.25"],
-["Bazi","https://api.baziapi.xyz/?aff=55o9","注册10💰（1r＝10💰，签到需充值）"],
-["糖果铺","https://supercandy.love/sign-up?aff=ZlS5","注册1.5"]
-["叽歪歪","https://open.jihh985.cc/register?aff=rgzW","注册0.5"]  
+["小学生","https://xxs.l.cd/sign-up?aff=ngaT","公益站，额度忘了"]
 ];
