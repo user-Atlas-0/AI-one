@@ -79,4 +79,5 @@ var G1=[
 ["预言家🔮","https://api.yuyanjia.top/sign-up?aff=qtHP","注册0.25"],
 ["Bazi","https://api.baziapi.xyz/?aff=55o9","注册10💰（1r＝10💰，签到需充值）"],
 ["糖果铺","https://supercandy.love/sign-up?aff=ZlS5","注册1.5"]
+["叽歪歪","https://open.jihh985.cc/register?aff=rgzW","注册0.5"]  
 ];
