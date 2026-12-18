@@ -33,15 +33,20 @@ textarea{width:100%;height:190px;background:#070a0f;border:1px solid #1f2733;bor
 .btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .btn{flex:1;min-width:110px;padding:10px;border-radius:8px;font-size:13px;cursor:pointer;border:1px solid #232b38;background:#161c26;color:#c9d1d9;transition:.15s}
 .btn:hover{background:#1c2430}
+.btn:disabled{opacity:.6;cursor:default}
 .btn.pri{background:#1f6feb;border-color:#1f6feb;color:#fff;font-weight:600}
 .btn.pri:hover{background:#2a7ff0}
+.btn.new{background:#12301c;border-color:#2a4a33;color:#3fb950;font-weight:600}
+.btn.new:hover{background:#173a22}
+.stat{font-size:12px;color:#3fb950;margin-top:10px;line-height:1.6}
+.stat.zero{color:#6b7280}
 .tip{font-size:11px;color:#545d6b;line-height:1.8;margin-top:12px}
 </style>
 </head>
 <body>
 <header>
 <h1>编辑助手</h1>
-<p class="sub">改完复制代码 → 回 GitHub 覆盖同名文件 → Commit</p>
+<p class="sub">加新站用「只复制新增」· 改老站用「复制全部代码」</p>
 </header>
 <div class="wrap">
 <div class="tabs" id="tabs"></div>
@@ -50,14 +55,18 @@ textarea{width:100%;height:190px;background:#070a0f;border:1px solid #1f2733;bor
 <div class="out">
 <h3 id="outTitle">生成的代码</h3>
 <textarea id="code" readonly spellcheck="false"></textarea>
+<p class="stat" id="stat"></p>
 <div class="btns">
-<button class="btn pri" id="copy">复制代码</button>
+<button class="btn new" id="copyNew">只复制新增</button>
+<button class="btn pri" id="copy">复制全部代码</button>
+</div>
+<div class="btns">
 <button class="btn" id="reset">恢复线上数据</button>
 </div>
 <p class="tip">
-① 复制后去 GitHub 打开同名文件 → 全选删掉旧内容 → 粘贴 → Commit<br>
-② 约 1 分钟后网站自动更新<br>
-③ 你的改动只存在本机浏览器，不会上传到任何地方
+① 加新站：点「只复制新增」→ 去 GitHub 打开对应 data 文件 → 粘到最后的 <b>];</b> 之前 → Commit<br>
+② 改老站：用「复制全部代码」整段覆盖（手机可能截断，建议电脑）<br>
+③ 约 1 分钟后网站自动更新；改动只存本机浏览器，不上传
 </p>
 </div>
 </div>
@@ -66,6 +75,7 @@ textarea{width:100%;height:190px;background:#070a0f;border:1px solid #1f2733;bor
 <script src="data3.js"></script>
 <script>
 var META={G1:"有试吃 + 有签到",G2:"无试吃 + 有签到",G3:"有试吃 + 无签到"};
+var FILES={G1:"data1.js",G2:"data2.js",G3:"data3.js"};
 var KEYS=["G1","G2","G3"],cur="G1",store={},LS="ainav_edit_v1";
 
 function origin(){
@@ -81,6 +91,24 @@ function load(){
   store=(s&&s.G1&&s.G2&&s.G3)?s:origin();
 }
 function save(){try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}}
+
+/* ---- 比对：找出相对线上数据的新增条目 ---- */
+function sig(it){
+  return [(it[0]||"").trim(),(it[1]||"").trim(),(it[2]||"").trim()].join("\u0001");
+}
+function pickNew(){
+  var base={},res=[];
+  origin()[cur].forEach(function(it){base[sig(it)]=1});
+  store[cur].forEach(function(it){
+    if(!it[0]&&!it[1]&&!it[2])return;          // 完全空的不算
+    var k=sig(it);
+    if(!base[k])res.push(it);
+  });
+  return res;
+}
+function line(it){
+  return "["+JSON.stringify(it[0]||"")+","+JSON.stringify(it[1]||"")+","+JSON.stringify(it[2]||"")+"]";
+}
 
 function renderTabs(){
   var t=document.getElementById("tabs");t.innerHTML="";
@@ -125,13 +153,55 @@ function renderList(){
 
 function gen(){
   var arr=store[cur];
-  var lines=arr.map(function(it){
-    return "["+JSON.stringify(it[0]||"")+","+JSON.stringify(it[1]||"")+","+JSON.stringify(it[2]||"")+"]";
-  });
-  document.getElementById("code").value="var "+cur+"=[\n"+lines.join(",\n")+"\n];\n";
-  document.getElementById("outTitle").textContent="生成的代码 · "+cur+".js（共 "+arr.length+" 条）";
+  document.getElementById("code").value=
+    "var "+cur+"=[\n"+arr.map(line).join(",\n")+"\n];\n";
+  document.getElementById("outTitle").textContent=
+    "生成的代码 · "+cur+".js（共 "+arr.length+" 条）";
+  updateStat();
 }
 
+function updateStat(){
+  var n=pickNew().length,el=document.getElementById("stat");
+  el.textContent=n
+    ? "本组检测到 "+n+" 条新增，点「只复制新增」即可"
+    : "本组暂无新增（若改的是老条目，请用「复制全部代码」）";
+  el.className="stat"+(n?"":" zero");
+}
+
+/* ---- 复制 ---- */
+function fb(ta,cb){
+  ta.removeAttribute("readonly");ta.select();ta.setSelectionRange(0,ta.value.length);
+  try{document.execCommand("copy");cb()}catch(e){alert("请手动长按选中复制")}
+  ta.setAttribute("readonly","readonly");
+}
+function copyText(txt,btn){
+  var old=btn.textContent;
+  var done=function(){btn.textContent="✓ 已复制";setTimeout(function(){btn.textContent=old},1500)};
+  var ta=document.getElementById("code");
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(function(){fb(ta,done)});
+  }else{fb(ta,done)}
+}
+
+document.getElementById("copy").onclick=function(){
+  gen();
+  copyText(document.getElementById("code").value,this);
+};
+
+document.getElementById("copyNew").onclick=function(){
+  var list=pickNew();
+  if(!list.length){
+    alert("没有检测到新增条目。\n\n如果你改的是已有站点，请用「复制全部代码」。");
+    return;
+  }
+  var snippet=list.map(function(it){return line(it)+","}).join("\n");
+  document.getElementById("code").value=snippet;
+  document.getElementById("outTitle").textContent=
+    "新增片段 · "+cur+".js（"+list.length+" 条，粘到 ]; 之前）";
+  copyText(snippet,this);
+};
+
+/* ---- 添加 ---- */
 document.getElementById("add").onclick=function(){
   store[cur].push(["","",""]);save();renderTabs();renderList();
   var rows=document.querySelectorAll("#list .row");
@@ -142,24 +212,38 @@ document.getElementById("add").onclick=function(){
   }
 };
 
-document.getElementById("reset").onclick=function(){
-  if(confirm("恢复为线上原始数据？本机所有改动将丢失。")){
-    store=origin();save();renderTabs();renderList();
-  }
-};
-
-function fb(ta,cb){
-  ta.removeAttribute("readonly");ta.select();ta.setSelectionRange(0,ta.value.length);
-  try{document.execCommand("copy");cb()}catch(e){alert("请手动长按选中复制")}
-  ta.setAttribute("readonly","readonly");
+/* ---- 恢复线上数据（联网拉最新，绕开缓存）---- */
+function pullOnline(){
+  var out={};
+  return KEYS.reduce(function(p,k){
+    return p.then(function(){
+      return fetch(FILES[k]+"?t="+Date.now(),{cache:"no-store"})
+        .then(function(r){if(!r.ok)throw new Error("http");return r.text()})
+        .then(function(txt){
+          var s=txt.indexOf("["),e=txt.lastIndexOf("]");
+          if(s<0||e<0)throw new Error("fmt");
+          var arr=JSON.parse(txt.slice(s,e+1));
+          if(!arr||!arr.length)throw new Error("empty");
+          out[k]=arr;
+        })
+        .catch(function(){out[k]=origin()[k]});
+    });
+  },Promise.resolve()).then(function(){return out});
 }
 
-document.getElementById("copy").onclick=function(){
-  var ta=document.getElementById("code"),txt=ta.value,b=this,old=b.textContent;
-  var done=function(){b.textContent="✓ 已复制";setTimeout(function(){b.textContent=old},1500)};
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(done).catch(function(){fb(ta,done)});
-  }else{fb(ta,done)}
+document.getElementById("reset").onclick=function(){
+  if(!confirm("从线上重新拉取最新数据？本机所有改动将丢失。"))return;
+  var btn=this,old=btn.textContent;
+  btn.textContent="拉取中…";btn.disabled=true;
+  pullOnline().then(function(res){
+    store=res;save();renderTabs();renderList();
+    btn.textContent="✓ 已恢复";
+  }).catch(function(){
+    store=origin();save();renderTabs();renderList();
+    btn.textContent="已用缓存恢复";
+  }).then(function(){
+    setTimeout(function(){btn.textContent=old;btn.disabled=false},1400);
+  });
 };
 
 load();renderTabs();renderList();
