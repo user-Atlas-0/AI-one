@@ -82,7 +82,7 @@ var G1=[
 ["糖果铺","https://supercandy.love/sign-up?aff=ZlS5","注册1.5"],
 ["lizi","https://tokenrouter.cv/register?aff=D52AUCZAWAG2","注册50"],
 ["一口甜","https://yikoutianai.com/sign-up?aff=WxAa","注册1"],
-["橙子","https://chengzichat.com/sign-up?aff=oirM","注册20额度（1r=10）"],
+["橙子","https://chengzichat.com/sign-up?aff=oirM","注册20🍊（1r=10🍊）"],
 ["咱喵","https://ai.zmeowo.com/sign-up?aff=FFl0","注册2.5"],
-["sikong","https://bailan.blsikong.cn/sign-up?aff=s6Ty","注册30（1r=100）"]
+["sikong","https://bailan.blsikong.cn/sign-up?aff=s6Ty","注册$30（1r=$100）"]
 ];
