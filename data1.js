@@ -77,5 +77,12 @@ var G1=[
 ["Chicken","https://chickenapi.dpdns.org/sign-up?aff=eUDd","公益站，额度忘了"],
 ["小学生","https://xxs.l.cd/sign-up?aff=ngaT","公益站，额度忘了"],
 ["Bazi","https://api.baziapi.xyz/?aff=55o9","注册10💰（1r＝10💰，签到需充值）"],
-["叽歪歪","https://open.jihh985.cc/register?aff=rgzW","注册0.5"]
+["叽歪歪","https://open.jihh985.cc/register?aff=rgzW","注册0.5"],
+["预言家","https://api.yuyanjia.top/sign-up?aff=qtHP","注册0.25"],
+["糖果铺","https://supercandy.love/sign-up?aff=ZlS5","注册1.5"],
+["lizi","https://tokenrouter.cv/register?aff=D52AUCZAWAG2","注册50"],
+["一口甜","https://yikoutianai.com/sign-up?aff=WxAa","注册1"],
+["橙子","https://chengzichat.com/sign-up?aff=oirM","注册20额度（1r=10）"],
+["咱喵","https://ai.zmeowo.com/sign-up?aff=FFl0","注册2.5"],
+["sikong","https://hk.bailan.love/sign-up?aff=s6Ty","注册30（1r=100）"]
 ];
