@@ -84,5 +84,5 @@ var G1=[
 ["一口甜","https://yikoutianai.com/sign-up?aff=WxAa","注册1"],
 ["橙子","https://chengzichat.com/sign-up?aff=oirM","注册20额度（1r=10）"],
 ["咱喵","https://ai.zmeowo.com/sign-up?aff=FFl0","注册2.5"],
-["sikong","https://hk.bailan.love/sign-up?aff=s6Ty","注册30（1r=100）"]
+["sikong","https://bailan.blsikong.cn/sign-up?aff=s6Ty","注册30（1r=100）"]
 ];
