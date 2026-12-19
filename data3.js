@@ -6,7 +6,7 @@ var G3=[
 ["懒鱼","https://lazyfish.vip/sign-up?aff=TDcC","注册 1"],
 ["Lyra","https://chatapi.0721.help/sign-up?aff=KLDW","注册 0.5"],
 ["熊猫","https://api520.pro/register?aff=rqrc","注册 200🍚"],
-["小香风","https://littlechicai.cn/sign-up?aff=KYhR","注册 0.5"],
+["小香风","https://littlechicai.cn/sign-up?aff=KYhR","注册 0.7"],
 ["白音","https://shirone.cn/sign-up?aff=zPEX","注册 7.3"],
 ["DSH","https://api.dshapi.icu/register?aff=NDT4SULV5RWT","注册 1.5 亿 token"],
 ["🐟","https://newapi.198-23-171-146.sslip.io/register?aff=KcHI","注册 1"],
@@ -73,4 +73,12 @@ var G3=[
 ["NODE","https://nodeepseek.com/sign-up?aff=1pCa","注册 2"],
 ["12API","https://cdn.12ai.org/sign-up?aff=7E9C","注册2.5"],
 ["生图小站","https://llm.lyzm.xyz/sign-up?aff=5tmX","注册10"]
+["DVA","https://dva.mo.cn/sign-up?aff=JQop","注册50🍟（1r＝100🍟）"],
+["小小客栈","https://api.xxkztc.xyz/sign-up?aff=P2Jt","注册1.2"],
+["阿拉丁","https://www.aladingapi.com/sign-up?aff=Hg7M","注册1"],
+["Ekan8","https://api.ekanw.com/sign-up?aff=jrIr","注册1"],
+["菠萝🍍","https://mjj.boluoapi.cn/register?aff=RcHc","注册$60（1r＝$100）"],
+["nova","https://once.novai.su/sign-up?aff=17L7","注册1"],
+["千岛","https://api2.qiandao.mom/sign-up?aff=JXUV","注册50🐕（1r＝100🐕）"],
 ];
+
