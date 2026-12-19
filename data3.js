@@ -72,5 +72,12 @@ var G3=[
 ["Yoox","https://yooxapi.com/sign-up?aff=AgnI","注册 10"],
 ["NODE","https://nodeepseek.com/sign-up?aff=1pCa","注册 2"],
 ["12API","https://cdn.12ai.org/sign-up?aff=7E9C","注册2.5"],
-["生图小站","https://llm.lyzm.xyz/sign-up?aff=5tmX","注册10"]
+["生图小站","https://llm.lyzm.xyz/sign-up?aff=5tmX","注册10"],
+["DVA","https://dva.mo.cn/sign-up?aff=JQop","注册50（1r=100）"],
+["小小客栈","https://api.xxkztc.xyz/sign-up?aff=P2Jt","注册1.2"],
+["阿拉丁","https://www.aladingapi.com/sign-up?aff=Hg7M","注册1"],
+["Ekan8","https://api.ekanw.com/sign-up?aff=jrIr","注册1"],
+["菠萝","https://mjj.boluoapi.cn/register?aff=RcHc","注册60（1r=100）"],
+["nova","https://once.novai.su/sign-up?aff=17L7","注册1"],
+["千岛","https://api2.qiandao.mom/sign-up?aff=JXUV","注册50（1r=100）"]
 ];
