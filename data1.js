@@ -1,6 +1,6 @@
 var G1=[
 ["雾隐","https://api.wuyinai.cc/sign-up?aff=fdmH","注册 1.5"],
-["橘子","https://ai.juziai.cc/sign-up?aff=jEWN","注册 0.2"],
+["橘子🍊","https://ai.juziai.cc/sign-up?aff=jEWN","注册 0.2"],
 ["月栖","https://yueqiai.top/sign-up?aff=bKu6","注册 1.5"],
 ["咪咪喵喵","https://mimimiaomiao.cc/sign-up?aff=uqgy","注册 1"],
 ["酒栈","https://api.jiuzhan.top/sign-up?aff=9dW4","注册 2"],
@@ -18,7 +18,7 @@ var G1=[
 ["Fir","https://e5x88u96.cn-hk1.rainapp.top/sign-up?aff=FDpk","注册 0.2"],
 ["AI福利站","https://apifuli.com","注册 50"],
 ["OpenMinds","https://openminds.one/register?aff=YRXXPFUC3JZ4","注册 200"],
-["柠檬","https://new.lemonapi.site/sign-up?aff=XN3t","注册 0.1"],
+["柠檬🍋","https://new.lemonapi.site/sign-up?aff=XN3t","注册 0.1"],
 ["乌托邦","https://wutuobangapi.com/sign-up?aff=N9BO","注册 2"],
 ["ruachat","https://api.rua.chat/sign-up?aff=BwVp","两张免费 50 次模型券"],
 ["ninek","https://ninek.eu.cc/register?inviteCode=QDGM7W","注册 5"],
@@ -34,7 +34,7 @@ var G1=[
 ["灰白云","https://apis.yinlvai.cn/auth/register?code=vPvvdEaN","注册 1"],
 ["可萌","https://api456.me/sign-up?aff=Pxb0","注册 20 币（1r＝10币）"],
 ["哈基米","https://gemai.huchan.cn/sign-up?aff=0F0ZAsZB","注册 200 额度（1r＝100额度）"],
-["sheApi","https://www.she-api.top/sign-up?aff=il5u","注册 1"],
+["sheApi","https://www.sheapi.top/sign-up?aff=il5u","注册 1"],
 ["ModelMq","https://modelmq.top/sign-up?aff=3WSJ","注册 0.5"],
 ["Cotton","https://api.cottonapi.cloud/sign-up?aff=VKil","注册 0.1"],
 ["大胃王","https://bigeater.art/sign-up?aff=z9zy","注册 1.5"],
@@ -77,13 +77,5 @@ var G1=[
 ["Chicken","https://chickenapi.dpdns.org/sign-up?aff=eUDd","公益站，额度忘了"],
 ["小学生","https://xxs.l.cd/sign-up?aff=ngaT","公益站，额度忘了"],
 ["Bazi","https://api.baziapi.xyz/?aff=55o9","注册10💰（1r＝10💰，签到需充值）"],
-["叽歪歪","https://open.jihh985.cc/register?aff=rgzW","注册0.5"],
-["预言家🔮","https://api.yuyanjia.top/sign-up?aff=qtHP","注册0.25"],
-["糖果铺","https://supercandy.love/sign-up?aff=ZlS5","注册1.5"]
-["lizi","https://tokenrouter.cv/register?aff=D52AUCZAWAG2","注册50"],
-["一口甜","https://yikoutianai.com/sign-up?aff=WxAa","注册1"],
-["橙子","https://chengzichat.com/sign-up?aff=oirM","注册20🍊（1r＝10🍊）"],
-["咱喵","https://ai.zmeowo.com/sign-up?aff=FFl0","注册2.5"],
-["sikong","https://hk.bailan.love/sign-up?aff=s6Ty","注册$30（1r＝$100）"],
+["叽歪歪","https://open.jihh985.cc/register?aff=rgzW","注册0.5"]
 ];
-
