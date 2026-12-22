@@ -79,5 +79,7 @@ var G3=[
 ["Ekan8","https://api.ekanw.com/sign-up?aff=jrIr","注册1"],
 ["菠萝","https://mjj.boluoapi.cn/register?aff=RcHc","注册$60（1r=$100）"],
 ["nova","https://once.novai.su/sign-up?aff=17L7","注册1"],
-["千岛","https://api2.qiandao.mom/sign-up?aff=JXUV","注册50🐕（1r=100🐕）"]
+["千岛","https://api2.qiandao.mom/sign-up?aff=JXUV","注册50🐕（1r=100🐕）"],
+["长春叙","https://changchunxu.si/sign-up?aff=TqmB","注册0.5"],
+["灵栈","https://cn2.lingzhan.top/register?aff=M4FYB9XUQFXL","注册＄5"]
 ];
