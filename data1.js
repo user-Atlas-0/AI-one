@@ -96,5 +96,8 @@ var G1=[
 ["TurboRouter","https://turborouter.net/sign-up?aff=fRNn","注册＄50（比例不清楚）"],
 ["呓语","https://yiyu-ai.xyz/sign-up?aff=8D81","注册0.8"],
 ["1gg","https://1ggai.top/register?aff=E25S5LM47K2N","注册6"],
-["溯星","https://sxhh.online/sign-up?aff=5spc","注册1.5"]
+["溯星","https://sxhh.online/sign-up?aff=5spc","注册1.5"],
+["大肘子","https://api.eppppp.top/sign-up?aff=M1hO","注册1.5"],
+["AgentiedFree","https://free.agentied.top/?aff=8Ebt","注册10r国模，聊两次解锁10r海外模型"],
+["星搓","https://xingcha.cc/sign-up?aff=NNGZ","注册1，生图"]
 ];
