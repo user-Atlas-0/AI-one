@@ -82,5 +82,9 @@ var G3=[
 ["千岛","https://api2.qiandao.mom/sign-up?aff=JXUV","注册50🐕（1r=100🐕）"],
 ["长春叙","https://changchunxu.si/sign-up?aff=TqmB","注册0.5"],
 ["灵栈","https://cn2.lingzhan.top/register?aff=M4FYB9XUQFXL","注册＄5"],
-["雪绒驿站","https://api.xuerongyizhan.cloud/sign-up?aff=QvY5","注册1"]
+["雪绒驿站","https://api.xuerongyizhan.cloud/sign-up?aff=QvY5","注册1"],
+["香菜","https://xiangcaiapi.kdns.fr/sign-up?aff=3hdf","注册1"],
+["少年游","https://shaonianyou.xyz/sign-up?aff=3MWp","注册可以花0.01买2r试吃"],
+["Agentied","https://agentied.top/sign-up?aff=5fRn","注册1.5"],
+["葬心","https://api.wuju.love/sign-up?aff=AsUz","注册15❤（1r=10❤）"]
 ];
